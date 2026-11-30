@@ -6,11 +6,12 @@ INTERLIS 2.3;
  *  !! 2024-02-12 | sz  | Ersterfassung
  *  !! 2024-03-01 | sz  | API-Key-Variante
  *  !! 2024-04-03 | sz  | Trennung Konfig und Log
+ *  !! 2026-11-19 | sz  | Änderungen aufgrund Modernisierung
  *  !!==============================================================================
  */
 !!@ technicalContact=mailto:agi@bd.so.ch
 !!@ furtherInformation=http://geo.so.ch/models/AGI/SO_AGI_Datahub_20240301.uml
-MODEL SO_AGI_Datahub_Config_20240403 (de)
+MODEL SO_AGI_Datahub_Config_20261119 (de)
 AT "https://agi.so.ch"
 VERSION "2026-11-19"  =
 
@@ -95,17 +96,18 @@ VERSION "2026-11-19"  =
 
   END Core;
 
-END SO_AGI_Datahub_Config_20240403.
+END SO_AGI_Datahub_Config_20261119.
 
 /** !!------------------------------------------------------------------------------
  *  !! Version    | wer | Änderung
  *  !!------------------------------------------------------------------------------
  *  !! 2024-04-03 | sz  | Ersterfassung
+ *  !! 2026-11-19 | sz  | Änderungen aufgrund Modernisierung
  *  !!==============================================================================
  */
 !!@ technicalContact=mailto:agi@bd.so.ch
 !!@ furtherInformation=http://geo.so.ch/models/AGI/SO_AGI_Datahub_20240301.uml
-MODEL SO_AGI_Datahub_Log_20240403 (de)
+MODEL SO_AGI_Datahub_Log_20261119 (de)
 AT "https://agi.so.ch"
 VERSION "2026-11-19"  =
 
@@ -135,4 +137,4 @@ VERSION "2026-11-19"  =
     END Delivery;
   END Deliveries;
 
-END SO_AGI_Datahub_Log_20240403.
+END SO_AGI_Datahub_Log_20261119.

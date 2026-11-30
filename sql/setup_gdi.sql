@@ -4,7 +4,7 @@ BEGIN;
 
 CREATE SCHEMA IF NOT EXISTS agi_datahub_config_v1;
 CREATE SEQUENCE agi_datahub_config_v1.t_ili2db_seq;;
--- SO_AGI_Datahub_Config_20240403.Core.ApiKey
+-- SO_AGI_Datahub_Config_20261119.Core.ApiKey
 CREATE TABLE agi_datahub_config_v1.core_apikey (
   T_Id bigint PRIMARY KEY DEFAULT nextval('agi_datahub_config_v1.t_ili2db_seq')
   ,apikey varchar(256) NOT NULL
@@ -19,7 +19,7 @@ COMMENT ON COLUMN agi_datahub_config_v1.core_apikey.apikey IS 'API-Key';
 COMMENT ON COLUMN agi_datahub_config_v1.core_apikey.createdat IS 'Zeitpunkt der Erstellung.';
 COMMENT ON COLUMN agi_datahub_config_v1.core_apikey.revokedat IS 'Zeitpunkt des Invalidierens.';
 COMMENT ON COLUMN agi_datahub_config_v1.core_apikey.dateofexpiry IS 'Zeitpunkt, an dem Key invalidiert wird.';
--- SO_AGI_Datahub_Config_20240403.Core.Operat
+-- SO_AGI_Datahub_Config_20261119.Core.Operat
 CREATE TABLE agi_datahub_config_v1.core_operat (
   T_Id bigint PRIMARY KEY DEFAULT nextval('agi_datahub_config_v1.t_ili2db_seq')
   ,aname varchar(512) NOT NULL
@@ -31,7 +31,7 @@ CREATE TABLE agi_datahub_config_v1.core_operat (
 CREATE INDEX core_operat_organisation_r_idx ON agi_datahub_config_v1.core_operat ( organisation_r );
 CREATE INDEX core_operat_theme_r_idx ON agi_datahub_config_v1.core_operat ( theme_r );
 COMMENT ON COLUMN agi_datahub_config_v1.core_operat.aname IS 'Name resp. ID des Operates, z.B. DMAV-2601 für die Gemeinde Solothurn im DMAV.';
--- SO_AGI_Datahub_Config_20240403.Core.Organisation
+-- SO_AGI_Datahub_Config_20261119.Core.Organisation
 CREATE TABLE agi_datahub_config_v1.core_organisation (
   T_Id bigint PRIMARY KEY DEFAULT nextval('agi_datahub_config_v1.t_ili2db_seq')
   ,aname varchar(512) NOT NULL
@@ -43,7 +43,7 @@ CREATE TABLE agi_datahub_config_v1.core_organisation (
 COMMENT ON COLUMN agi_datahub_config_v1.core_organisation.aname IS 'Name der Organisation / Firma.';
 COMMENT ON COLUMN agi_datahub_config_v1.core_organisation.auid IS 'Unternehmens-Identifikationsnummer. Schweizweit eindeutig.';
 COMMENT ON COLUMN agi_datahub_config_v1.core_organisation.arole IS 'Rolle der Organisation (Admin oder User).';
--- SO_AGI_Datahub_Config_20240403.Core.Theme
+-- SO_AGI_Datahub_Config_20261119.Core.Theme
 CREATE TABLE agi_datahub_config_v1.core_theme (
   T_Id bigint PRIMARY KEY DEFAULT nextval('agi_datahub_config_v1.t_ili2db_seq')
   ,aname varchar(512) NOT NULL
@@ -164,45 +164,45 @@ CREATE UNIQUE INDEX T_ILI2DB_MODEL_iliversion_modelName_key ON agi_datahub_confi
 ;
 CREATE UNIQUE INDEX T_ILI2DB_ATTRNAME_SqlName_ColOwner_key ON agi_datahub_config_v1.T_ILI2DB_ATTRNAME (SqlName,ColOwner)
 ;
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_CLASSNAME (IliName,SqlName) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme','core_theme');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_CLASSNAME (IliName,SqlName) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey','core_apikey');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_CLASSNAME (IliName,SqlName) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat','core_operat');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_CLASSNAME (IliName,SqlName) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation_ApiKey','core_organisation_apikey');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_CLASSNAME (IliName,SqlName) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation','core_organisation');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_CLASSNAME (IliName,SqlName) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat_Organisation','core_operat_organisation');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_CLASSNAME (IliName,SqlName) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme_Operat','core_theme_operat');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat_Organisation.Organisation_R','organisation_r','core_operat','core_organisation');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.description','adescription','core_theme',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.email','email','core_organisation',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.uid','auid','core_organisation',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.revokedAt','revokedat','core_apikey',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat.name','aname','core_operat',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme_Operat.Theme_R','theme_r','core_operat','core_theme');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.dateOfExpiry','dateofexpiry','core_apikey',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.expected_models','expected_models','core_theme',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.createdAt','createdat','core_apikey',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.metaConfig','metaconfig','core_theme',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat.description','adescription','core_operat',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.config','config','core_theme',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.name','aname','core_theme',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.name','aname','core_organisation',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.apiKey','apikey','core_apikey',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation_ApiKey.Organisation_R','organisation_r','core_apikey','core_organisation');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.role','arole','core_organisation',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_TRAFO (iliname,tag,setting) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme','ch.ehi.ili2db.inheritance','newClass');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_TRAFO (iliname,tag,setting) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey','ch.ehi.ili2db.inheritance','newClass');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_TRAFO (iliname,tag,setting) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat','ch.ehi.ili2db.inheritance','newClass');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_TRAFO (iliname,tag,setting) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation_ApiKey','ch.ehi.ili2db.inheritance','embedded');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_TRAFO (iliname,tag,setting) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation','ch.ehi.ili2db.inheritance','newClass');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_TRAFO (iliname,tag,setting) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat_Organisation','ch.ehi.ili2db.inheritance','embedded');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_TRAFO (iliname,tag,setting) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme_Operat','ch.ehi.ili2db.inheritance','embedded');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_INHERITANCE (thisClass,baseClass) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_INHERITANCE (thisClass,baseClass) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme_Operat',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_INHERITANCE (thisClass,baseClass) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_INHERITANCE (thisClass,baseClass) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_INHERITANCE (thisClass,baseClass) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_INHERITANCE (thisClass,baseClass) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat_Organisation',NULL);
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_INHERITANCE (thisClass,baseClass) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation_ApiKey',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_CLASSNAME (IliName,SqlName) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme_Operat','core_theme_operat');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_CLASSNAME (IliName,SqlName) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat_Organisation','core_operat_organisation');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_CLASSNAME (IliName,SqlName) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation_ApiKey','core_organisation_apikey');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_CLASSNAME (IliName,SqlName) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey','core_apikey');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_CLASSNAME (IliName,SqlName) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation','core_organisation');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_CLASSNAME (IliName,SqlName) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme','core_theme');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_CLASSNAME (IliName,SqlName) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat','core_operat');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.description','adescription','core_theme',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.revokedAt','revokedat','core_apikey',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.uid','auid','core_organisation',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme_Operat.Theme_R','theme_r','core_operat','core_theme');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.name','aname','core_theme',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.createdAt','createdat','core_apikey',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.dateOfExpiry','dateofexpiry','core_apikey',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.name','aname','core_organisation',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.apiKey','apikey','core_apikey',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.metaConfig','metaconfig','core_theme',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.config','config','core_theme',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat.description','adescription','core_operat',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.expected_models','expected_models','core_theme',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat.name','aname','core_operat',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.role','arole','core_organisation',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation_ApiKey.Organisation_R','organisation_r','core_apikey','core_organisation');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat_Organisation.Organisation_R','organisation_r','core_operat','core_organisation');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.email','email','core_organisation',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_TRAFO (iliname,tag,setting) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme_Operat','ch.ehi.ili2db.inheritance','embedded');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_TRAFO (iliname,tag,setting) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat_Organisation','ch.ehi.ili2db.inheritance','embedded');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_TRAFO (iliname,tag,setting) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation_ApiKey','ch.ehi.ili2db.inheritance','embedded');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_TRAFO (iliname,tag,setting) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey','ch.ehi.ili2db.inheritance','newClass');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_TRAFO (iliname,tag,setting) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation','ch.ehi.ili2db.inheritance','newClass');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_TRAFO (iliname,tag,setting) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme','ch.ehi.ili2db.inheritance','newClass');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_TRAFO (iliname,tag,setting) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat','ch.ehi.ili2db.inheritance','newClass');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_INHERITANCE (thisClass,baseClass) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_INHERITANCE (thisClass,baseClass) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme_Operat',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_INHERITANCE (thisClass,baseClass) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_INHERITANCE (thisClass,baseClass) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_INHERITANCE (thisClass,baseClass) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_INHERITANCE (thisClass,baseClass) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat_Organisation',NULL);
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_INHERITANCE (thisClass,baseClass) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation_ApiKey',NULL);
 INSERT INTO agi_datahub_config_v1.T_ILI2DB_COLUMN_PROP (tablename,subtype,columnname,tag,setting) VALUES ('core_operat',NULL,'adescription','ch.ehi.ili2db.typeKind','TEXT');
 INSERT INTO agi_datahub_config_v1.T_ILI2DB_COLUMN_PROP (tablename,subtype,columnname,tag,setting) VALUES ('core_operat',NULL,'organisation_r','ch.ehi.ili2db.foreignKey','core_organisation');
 INSERT INTO agi_datahub_config_v1.T_ILI2DB_COLUMN_PROP (tablename,subtype,columnname,tag,setting) VALUES ('core_theme',NULL,'config','ch.ehi.ili2db.typeKind','TEXT');
@@ -225,7 +225,7 @@ INSERT INTO agi_datahub_config_v1.T_ILI2DB_TABLE_PROP (tablename,tag,setting) VA
 INSERT INTO agi_datahub_config_v1.T_ILI2DB_TABLE_PROP (tablename,tag,setting) VALUES ('core_theme','ch.ehi.ili2db.tableKind','CLASS');
 INSERT INTO agi_datahub_config_v1.T_ILI2DB_TABLE_PROP (tablename,tag,setting) VALUES ('core_operat','ch.ehi.ili2db.tableKind','CLASS');
 INSERT INTO agi_datahub_config_v1.T_ILI2DB_TABLE_PROP (tablename,tag,setting) VALUES ('core_apikey','ch.ehi.ili2db.tableKind','CLASS');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_MODEL (filename,iliversion,modelName,content,importDate) VALUES ('SO_AGI_Datahub_20240403.ili','2.3','SO_AGI_Datahub_Config_20240403 SO_AGI_Datahub_Log_20240403','INTERLIS 2.3;
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_MODEL (filename,iliversion,modelName,content,importDate) VALUES ('SO_AGI_Datahub_20261119.ili','2.3','SO_AGI_Datahub_Config_20261119 SO_AGI_Datahub_Log_20261119','INTERLIS 2.3;
 
 /** !!------------------------------------------------------------------------------
  *  !! Version    | wer | Änderung
@@ -233,11 +233,12 @@ INSERT INTO agi_datahub_config_v1.T_ILI2DB_MODEL (filename,iliversion,modelName,
  *  !! 2024-02-12 | sz  | Ersterfassung
  *  !! 2024-03-01 | sz  | API-Key-Variante
  *  !! 2024-04-03 | sz  | Trennung Konfig und Log
+ *  !! 2026-11-19 | sz  | Änderungen aufgrund Modernisierung
  *  !!==============================================================================
  */
 !!@ technicalContact=mailto:agi@bd.so.ch
 !!@ furtherInformation=http://geo.so.ch/models/AGI/SO_AGI_Datahub_20240301.uml
-MODEL SO_AGI_Datahub_Config_20240403 (de)
+MODEL SO_AGI_Datahub_Config_20261119 (de)
 AT "https://agi.so.ch"
 VERSION "2026-11-19"  =
 
@@ -322,17 +323,18 @@ VERSION "2026-11-19"  =
 
   END Core;
 
-END SO_AGI_Datahub_Config_20240403.
+END SO_AGI_Datahub_Config_20261119.
 
 /** !!------------------------------------------------------------------------------
  *  !! Version    | wer | Änderung
  *  !!------------------------------------------------------------------------------
  *  !! 2024-04-03 | sz  | Ersterfassung
+ *  !! 2026-11-19 | sz  | Änderungen aufgrund Modernisierung
  *  !!==============================================================================
  */
 !!@ technicalContact=mailto:agi@bd.so.ch
 !!@ furtherInformation=http://geo.so.ch/models/AGI/SO_AGI_Datahub_20240301.uml
-MODEL SO_AGI_Datahub_Log_20240403 (de)
+MODEL SO_AGI_Datahub_Log_20261119 (de)
 AT "https://agi.so.ch"
 VERSION "2026-11-19"  =
 
@@ -362,8 +364,8 @@ VERSION "2026-11-19"  =
     END Delivery;
   END Deliveries;
 
-END SO_AGI_Datahub_Log_20240403.
-','2026-11-20 08:21:00.387');
+END SO_AGI_Datahub_Log_20261119.
+','2026-11-30 17:06:22.756');
 INSERT INTO agi_datahub_config_v1.T_ILI2DB_SETTINGS (tag,setting) VALUES ('ch.ehi.ili2db.createMetaInfo','True');
 INSERT INTO agi_datahub_config_v1.T_ILI2DB_SETTINGS (tag,setting) VALUES ('ch.interlis.ili2c.ilidirs','dev');
 INSERT INTO agi_datahub_config_v1.T_ILI2DB_SETTINGS (tag,setting) VALUES ('ch.ehi.ili2db.arrayTrafo','coalesce');
@@ -385,100 +387,100 @@ INSERT INTO agi_datahub_config_v1.T_ILI2DB_SETTINGS (tag,setting) VALUES ('ch.eh
 INSERT INTO agi_datahub_config_v1.T_ILI2DB_SETTINGS (tag,setting) VALUES ('ch.ehi.ili2db.structTrafo','expand');
 INSERT INTO agi_datahub_config_v1.T_ILI2DB_SETTINGS (tag,setting) VALUES ('ch.ehi.ili2db.multiSurfaceTrafo','coalesce');
 INSERT INTO agi_datahub_config_v1.T_ILI2DB_SETTINGS (tag,setting) VALUES ('ch.ehi.ili2db.multilingualTrafo','expand');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.expected_models','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.expected_models','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.processing_status','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.processing_status','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.config','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.config','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.theme','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.theme','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat.description','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat.description','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.artifacts_expired','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.artifacts_expired','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.description','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.description','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation_ApiKey.Organisation_R','ili2db.ili.assocCardinalityMin','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation_ApiKey.Organisation_R','ili2db.ili.assocCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation_ApiKey.Organisation_R','ili2db.ili.assocKind','ASSOCIATE');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.notification_status','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.notification_status','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation_ApiKey.ApiKey_R','ili2db.ili.assocCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation_ApiKey.ApiKey_R','ili2db.ili.assocCardinalityMax','*');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation_ApiKey.ApiKey_R','ili2db.ili.assocKind','ASSOCIATE');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.jobId','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.jobId','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.deliveryDate','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.deliveryDate','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.expected_models','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.expected_models','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme_Operat.Theme_R','ili2db.ili.assocCardinalityMin','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme_Operat.Theme_R','ili2db.ili.assocCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme_Operat.Theme_R','ili2db.ili.assocKind','ASSOCIATE');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.name','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.name','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.result_models','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.result_models','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.revokedAt','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.revokedAt','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core','ili2db.ili.topicClasses','core_apikey core_operat core_organisation core_theme');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.validator_version','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.validator_version','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.validator_config','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.validator_config','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat_Organisation.Organisation_R','ili2db.ili.assocCardinalityMin','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat_Organisation.Organisation_R','ili2db.ili.assocCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat_Organisation.Organisation_R','ili2db.ili.assocKind','ASSOCIATE');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403','furtherInformation','http://geo.so.ch/models/AGI/SO_AGI_Datahub_20240301.uml');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403','ili2db.ili.lang','de');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403','technicalContact','mailto:agi@bd.so.ch');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries','ili2db.ili.topicClasses','deliveries_delivery');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.validator_meta_config','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.validator_meta_config','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.email','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.email','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme_Operat.Operat_R','ili2db.ili.assocCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme_Operat.Operat_R','ili2db.ili.assocCardinalityMax','*');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme_Operat.Operat_R','ili2db.ili.assocKind','ASSOCIATE');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.isValid','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.isValid','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.createdAt','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.createdAt','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat.name','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat.name','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.updated_at','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.updated_at','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.metaConfig','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.metaConfig','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat_Organisation.Operat_R','ili2db.ili.assocCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat_Organisation.Operat_R','ili2db.ili.assocCardinalityMax','*');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat_Organisation.Operat_R','ili2db.ili.assocKind','ASSOCIATE');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.isDelivered','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.isDelivered','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.finished_at','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.finished_at','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.dateOfExpiry','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.dateOfExpiry','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.uid','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.uid','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.name','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.name','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.email','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.email','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.apiKey','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.apiKey','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403','furtherInformation','http://geo.so.ch/models/AGI/SO_AGI_Datahub_20240301.uml');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403','ili2db.ili.lang','de');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403','technicalContact','mailto:agi@bd.so.ch');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.role','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.role','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.transfer_version','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.transfer_version','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.organisation','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.organisation','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.operat','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.operat','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.description','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.description','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat_Organisation.Organisation_R','ili2db.ili.assocCardinalityMin','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat_Organisation.Organisation_R','ili2db.ili.assocCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat_Organisation.Organisation_R','ili2db.ili.assocKind','ASSOCIATE');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries','ili2db.ili.topicClasses','deliveries_delivery');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.revokedAt','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.revokedAt','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.config','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.config','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.notification_status','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.notification_status','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme_Operat.Operat_R','ili2db.ili.assocCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme_Operat.Operat_R','ili2db.ili.assocCardinalityMax','*');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme_Operat.Operat_R','ili2db.ili.assocKind','ASSOCIATE');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.deliveryDate','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.deliveryDate','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.apiKey','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.apiKey','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.theme','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.theme','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme_Operat.Theme_R','ili2db.ili.assocCardinalityMin','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme_Operat.Theme_R','ili2db.ili.assocCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme_Operat.Theme_R','ili2db.ili.assocKind','ASSOCIATE');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation_ApiKey.Organisation_R','ili2db.ili.assocCardinalityMin','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation_ApiKey.Organisation_R','ili2db.ili.assocCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation_ApiKey.Organisation_R','ili2db.ili.assocKind','ASSOCIATE');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.artifacts_expired','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.artifacts_expired','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.dateOfExpiry','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.dateOfExpiry','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.jobId','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.jobId','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119','furtherInformation','http://geo.so.ch/models/AGI/SO_AGI_Datahub_20240301.uml');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119','ili2db.ili.lang','de');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119','technicalContact','mailto:agi@bd.so.ch');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.finished_at','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.finished_at','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat.name','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat.name','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.isDelivered','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.isDelivered','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.transfer_version','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.transfer_version','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.validator_meta_config','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.validator_meta_config','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.expected_models','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.expected_models','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.email','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.email','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core','ili2db.ili.topicClasses','core_apikey core_operat core_organisation core_theme');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation_ApiKey.ApiKey_R','ili2db.ili.assocCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation_ApiKey.ApiKey_R','ili2db.ili.assocCardinalityMax','*');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation_ApiKey.ApiKey_R','ili2db.ili.assocKind','ASSOCIATE');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.result_models','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.result_models','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.uid','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.uid','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.operat','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.operat','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.expected_models','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.expected_models','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.validator_version','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.validator_version','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.metaConfig','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.metaConfig','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.name','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.name','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.createdAt','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.createdAt','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.updated_at','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.updated_at','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.role','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.role','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.name','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.name','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.isValid','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.isValid','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat.description','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat.description','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat_Organisation.Operat_R','ili2db.ili.assocCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat_Organisation.Operat_R','ili2db.ili.assocCardinalityMax','*');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat_Organisation.Operat_R','ili2db.ili.assocKind','ASSOCIATE');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.processing_status','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.processing_status','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.organisation','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.organisation','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.validator_config','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.validator_config','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119','furtherInformation','http://geo.so.ch/models/AGI/SO_AGI_Datahub_20240301.uml');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119','ili2db.ili.lang','de');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119','technicalContact','mailto:agi@bd.so.ch');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.email','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_config_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.email','ili2db.ili.attrCardinalityMin','1');
 
 -- ili2pg 5.5.2 does not emit the INTERLIS UNIQUE name, Theme_R index.
 CREATE UNIQUE INDEX IF NOT EXISTS core_operat_theme_name_key
@@ -486,7 +488,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS core_operat_theme_name_key
 
 CREATE SCHEMA IF NOT EXISTS agi_datahub_log_v1;
 CREATE SEQUENCE agi_datahub_log_v1.t_ili2db_seq;;
--- SO_AGI_Datahub_Log_20240403.Deliveries.Delivery
+-- SO_AGI_Datahub_Log_20261119.Deliveries.Delivery
 CREATE TABLE agi_datahub_log_v1.deliveries_delivery (
   T_Id bigint PRIMARY KEY DEFAULT nextval('agi_datahub_log_v1.t_ili2db_seq')
   ,jobid varchar(36) NOT NULL
@@ -611,28 +613,28 @@ CREATE UNIQUE INDEX T_ILI2DB_MODEL_modelName_iliversion_key ON agi_datahub_log_v
 ;
 CREATE UNIQUE INDEX T_ILI2DB_ATTRNAME_SqlName_ColOwner_key ON agi_datahub_log_v1.T_ILI2DB_ATTRNAME (SqlName,ColOwner)
 ;
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_CLASSNAME (IliName,SqlName) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery','deliveries_delivery');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.transfer_version','transfer_version','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.organisation','organisation','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.deliveryDate','deliverydate','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.validator_config','validator_config','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.artifacts_expired','artifacts_expired','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.expected_models','expected_models','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.result_models','result_models','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.validator_meta_config','validator_meta_config','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.notification_status','notification_status','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.validator_version','validator_version','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.finished_at','finished_at','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.isDelivered','isdelivered','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.updated_at','updated_at','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.operat','operat','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.email','email','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.isValid','isvalid','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.theme','theme','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.processing_status','processing_status','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.jobId','jobid','deliveries_delivery',NULL);
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_TRAFO (iliname,tag,setting) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery','ch.ehi.ili2db.inheritance','newClass');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_INHERITANCE (thisClass,baseClass) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_CLASSNAME (IliName,SqlName) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery','deliveries_delivery');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.isDelivered','isdelivered','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.expected_models','expected_models','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.transfer_version','transfer_version','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.finished_at','finished_at','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.result_models','result_models','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.processing_status','processing_status','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.updated_at','updated_at','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.email','email','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.artifacts_expired','artifacts_expired','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.isValid','isvalid','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.deliveryDate','deliverydate','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.theme','theme','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.operat','operat','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.notification_status','notification_status','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.jobId','jobid','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.validator_version','validator_version','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.organisation','organisation','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.validator_meta_config','validator_meta_config','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_ATTRNAME (IliName,SqlName,ColOwner,Target) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.validator_config','validator_config','deliveries_delivery',NULL);
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_TRAFO (iliname,tag,setting) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery','ch.ehi.ili2db.inheritance','newClass');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_INHERITANCE (thisClass,baseClass) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery',NULL);
 INSERT INTO agi_datahub_log_v1.T_ILI2DB_COLUMN_PROP (tablename,subtype,columnname,tag,setting) VALUES ('deliveries_delivery',NULL,'jobid','ch.ehi.ili2db.typeKind','TEXT');
 INSERT INTO agi_datahub_log_v1.T_ILI2DB_COLUMN_PROP (tablename,subtype,columnname,tag,setting) VALUES ('deliveries_delivery',NULL,'validator_meta_config','ch.ehi.ili2db.typeKind','TEXT');
 INSERT INTO agi_datahub_log_v1.T_ILI2DB_COLUMN_PROP (tablename,subtype,columnname,tag,setting) VALUES ('deliveries_delivery',NULL,'organisation','ch.ehi.ili2db.typeKind','TEXT');
@@ -657,7 +659,7 @@ INSERT INTO agi_datahub_log_v1.T_ILI2DB_COLUMN_PROP (tablename,subtype,columnnam
 INSERT INTO agi_datahub_log_v1.T_ILI2DB_COLUMN_PROP (tablename,subtype,columnname,tag,setting) VALUES ('deliveries_delivery',NULL,'transfer_version','ch.ehi.ili2db.typeKind','TEXT');
 INSERT INTO agi_datahub_log_v1.T_ILI2DB_COLUMN_PROP (tablename,subtype,columnname,tag,setting) VALUES ('deliveries_delivery',NULL,'deliverydate','ch.ehi.ili2db.typeKind','DATETIME');
 INSERT INTO agi_datahub_log_v1.T_ILI2DB_TABLE_PROP (tablename,tag,setting) VALUES ('deliveries_delivery','ch.ehi.ili2db.tableKind','CLASS');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_MODEL (filename,iliversion,modelName,content,importDate) VALUES ('SO_AGI_Datahub_20240403.ili','2.3','SO_AGI_Datahub_Config_20240403 SO_AGI_Datahub_Log_20240403','INTERLIS 2.3;
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_MODEL (filename,iliversion,modelName,content,importDate) VALUES ('SO_AGI_Datahub_20261119.ili','2.3','SO_AGI_Datahub_Config_20261119 SO_AGI_Datahub_Log_20261119','INTERLIS 2.3;
 
 /** !!------------------------------------------------------------------------------
  *  !! Version    | wer | Änderung
@@ -665,11 +667,12 @@ INSERT INTO agi_datahub_log_v1.T_ILI2DB_MODEL (filename,iliversion,modelName,con
  *  !! 2024-02-12 | sz  | Ersterfassung
  *  !! 2024-03-01 | sz  | API-Key-Variante
  *  !! 2024-04-03 | sz  | Trennung Konfig und Log
+ *  !! 2026-11-19 | sz  | Änderungen aufgrund Modernisierung
  *  !!==============================================================================
  */
 !!@ technicalContact=mailto:agi@bd.so.ch
 !!@ furtherInformation=http://geo.so.ch/models/AGI/SO_AGI_Datahub_20240301.uml
-MODEL SO_AGI_Datahub_Config_20240403 (de)
+MODEL SO_AGI_Datahub_Config_20261119 (de)
 AT "https://agi.so.ch"
 VERSION "2026-11-19"  =
 
@@ -754,17 +757,18 @@ VERSION "2026-11-19"  =
 
   END Core;
 
-END SO_AGI_Datahub_Config_20240403.
+END SO_AGI_Datahub_Config_20261119.
 
 /** !!------------------------------------------------------------------------------
  *  !! Version    | wer | Änderung
  *  !!------------------------------------------------------------------------------
  *  !! 2024-04-03 | sz  | Ersterfassung
+ *  !! 2026-11-19 | sz  | Änderungen aufgrund Modernisierung
  *  !!==============================================================================
  */
 !!@ technicalContact=mailto:agi@bd.so.ch
 !!@ furtherInformation=http://geo.so.ch/models/AGI/SO_AGI_Datahub_20240301.uml
-MODEL SO_AGI_Datahub_Log_20240403 (de)
+MODEL SO_AGI_Datahub_Log_20261119 (de)
 AT "https://agi.so.ch"
 VERSION "2026-11-19"  =
 
@@ -794,8 +798,8 @@ VERSION "2026-11-19"  =
     END Delivery;
   END Deliveries;
 
-END SO_AGI_Datahub_Log_20240403.
-','2026-11-20 08:21:00.724');
+END SO_AGI_Datahub_Log_20261119.
+','2026-11-30 17:06:22.947');
 INSERT INTO agi_datahub_log_v1.T_ILI2DB_SETTINGS (tag,setting) VALUES ('ch.ehi.ili2db.createMetaInfo','True');
 INSERT INTO agi_datahub_log_v1.T_ILI2DB_SETTINGS (tag,setting) VALUES ('ch.interlis.ili2c.ilidirs','dev');
 INSERT INTO agi_datahub_log_v1.T_ILI2DB_SETTINGS (tag,setting) VALUES ('ch.ehi.ili2db.arrayTrafo','coalesce');
@@ -817,100 +821,100 @@ INSERT INTO agi_datahub_log_v1.T_ILI2DB_SETTINGS (tag,setting) VALUES ('ch.ehi.i
 INSERT INTO agi_datahub_log_v1.T_ILI2DB_SETTINGS (tag,setting) VALUES ('ch.ehi.ili2db.structTrafo','expand');
 INSERT INTO agi_datahub_log_v1.T_ILI2DB_SETTINGS (tag,setting) VALUES ('ch.ehi.ili2db.multiSurfaceTrafo','coalesce');
 INSERT INTO agi_datahub_log_v1.T_ILI2DB_SETTINGS (tag,setting) VALUES ('ch.ehi.ili2db.multilingualTrafo','expand');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.expected_models','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.expected_models','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.processing_status','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.processing_status','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.config','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.config','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.theme','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.theme','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat.description','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat.description','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.artifacts_expired','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.artifacts_expired','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.description','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.description','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation_ApiKey.Organisation_R','ili2db.ili.assocCardinalityMin','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation_ApiKey.Organisation_R','ili2db.ili.assocCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation_ApiKey.Organisation_R','ili2db.ili.assocKind','ASSOCIATE');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.notification_status','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.notification_status','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation_ApiKey.ApiKey_R','ili2db.ili.assocCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation_ApiKey.ApiKey_R','ili2db.ili.assocCardinalityMax','*');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation_ApiKey.ApiKey_R','ili2db.ili.assocKind','ASSOCIATE');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.jobId','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.jobId','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.deliveryDate','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.deliveryDate','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.expected_models','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.expected_models','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme_Operat.Theme_R','ili2db.ili.assocCardinalityMin','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme_Operat.Theme_R','ili2db.ili.assocCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme_Operat.Theme_R','ili2db.ili.assocKind','ASSOCIATE');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.name','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.name','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.result_models','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.result_models','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.revokedAt','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.revokedAt','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core','ili2db.ili.topicClasses','core_apikey core_operat core_organisation core_theme');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.validator_version','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.validator_version','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.validator_config','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.validator_config','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat_Organisation.Organisation_R','ili2db.ili.assocCardinalityMin','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat_Organisation.Organisation_R','ili2db.ili.assocCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat_Organisation.Organisation_R','ili2db.ili.assocKind','ASSOCIATE');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403','furtherInformation','http://geo.so.ch/models/AGI/SO_AGI_Datahub_20240301.uml');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403','ili2db.ili.lang','de');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403','technicalContact','mailto:agi@bd.so.ch');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries','ili2db.ili.topicClasses','deliveries_delivery');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.validator_meta_config','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.validator_meta_config','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.email','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.email','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme_Operat.Operat_R','ili2db.ili.assocCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme_Operat.Operat_R','ili2db.ili.assocCardinalityMax','*');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme_Operat.Operat_R','ili2db.ili.assocKind','ASSOCIATE');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.isValid','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.isValid','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.createdAt','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.createdAt','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat.name','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat.name','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.updated_at','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.updated_at','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.metaConfig','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Theme.metaConfig','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat_Organisation.Operat_R','ili2db.ili.assocCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat_Organisation.Operat_R','ili2db.ili.assocCardinalityMax','*');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Operat_Organisation.Operat_R','ili2db.ili.assocKind','ASSOCIATE');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.isDelivered','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.isDelivered','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.finished_at','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.finished_at','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.dateOfExpiry','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.dateOfExpiry','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.uid','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.uid','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.name','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.name','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.email','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.email','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.apiKey','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.ApiKey.apiKey','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403','furtherInformation','http://geo.so.ch/models/AGI/SO_AGI_Datahub_20240301.uml');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403','ili2db.ili.lang','de');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403','technicalContact','mailto:agi@bd.so.ch');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.role','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20240403.Core.Organisation.role','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.transfer_version','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.transfer_version','ili2db.ili.attrCardinalityMin','0');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.organisation','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.organisation','ili2db.ili.attrCardinalityMin','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.operat','ili2db.ili.attrCardinalityMax','1');
-INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20240403.Deliveries.Delivery.operat','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.description','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.description','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat_Organisation.Organisation_R','ili2db.ili.assocCardinalityMin','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat_Organisation.Organisation_R','ili2db.ili.assocCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat_Organisation.Organisation_R','ili2db.ili.assocKind','ASSOCIATE');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries','ili2db.ili.topicClasses','deliveries_delivery');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.revokedAt','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.revokedAt','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.config','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.config','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.notification_status','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.notification_status','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme_Operat.Operat_R','ili2db.ili.assocCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme_Operat.Operat_R','ili2db.ili.assocCardinalityMax','*');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme_Operat.Operat_R','ili2db.ili.assocKind','ASSOCIATE');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.deliveryDate','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.deliveryDate','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.apiKey','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.apiKey','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.theme','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.theme','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme_Operat.Theme_R','ili2db.ili.assocCardinalityMin','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme_Operat.Theme_R','ili2db.ili.assocCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme_Operat.Theme_R','ili2db.ili.assocKind','ASSOCIATE');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation_ApiKey.Organisation_R','ili2db.ili.assocCardinalityMin','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation_ApiKey.Organisation_R','ili2db.ili.assocCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation_ApiKey.Organisation_R','ili2db.ili.assocKind','ASSOCIATE');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.artifacts_expired','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.artifacts_expired','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.dateOfExpiry','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.dateOfExpiry','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.jobId','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.jobId','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119','furtherInformation','http://geo.so.ch/models/AGI/SO_AGI_Datahub_20240301.uml');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119','ili2db.ili.lang','de');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119','technicalContact','mailto:agi@bd.so.ch');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.finished_at','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.finished_at','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat.name','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat.name','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.isDelivered','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.isDelivered','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.transfer_version','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.transfer_version','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.validator_meta_config','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.validator_meta_config','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.expected_models','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.expected_models','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.email','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.email','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core','ili2db.ili.topicClasses','core_apikey core_operat core_organisation core_theme');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation_ApiKey.ApiKey_R','ili2db.ili.assocCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation_ApiKey.ApiKey_R','ili2db.ili.assocCardinalityMax','*');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation_ApiKey.ApiKey_R','ili2db.ili.assocKind','ASSOCIATE');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.result_models','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.result_models','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.uid','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.uid','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.operat','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.operat','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.expected_models','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.expected_models','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.validator_version','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.validator_version','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.metaConfig','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.metaConfig','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.name','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Theme.name','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.createdAt','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.ApiKey.createdAt','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.updated_at','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.updated_at','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.role','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.role','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.name','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.name','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.isValid','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.isValid','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat.description','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat.description','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat_Organisation.Operat_R','ili2db.ili.assocCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat_Organisation.Operat_R','ili2db.ili.assocCardinalityMax','*');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Operat_Organisation.Operat_R','ili2db.ili.assocKind','ASSOCIATE');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.processing_status','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.processing_status','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.organisation','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.organisation','ili2db.ili.attrCardinalityMin','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.validator_config','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119.Deliveries.Delivery.validator_config','ili2db.ili.attrCardinalityMin','0');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119','furtherInformation','http://geo.so.ch/models/AGI/SO_AGI_Datahub_20240301.uml');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119','ili2db.ili.lang','de');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Log_20261119','technicalContact','mailto:agi@bd.so.ch');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.email','ili2db.ili.attrCardinalityMax','1');
+INSERT INTO agi_datahub_log_v1.T_ILI2DB_META_ATTRS (ilielement,attr_name,attr_value) VALUES ('SO_AGI_Datahub_Config_20261119.Core.Organisation.email','ili2db.ili.attrCardinalityMin','1');
 
 CREATE SCHEMA agi_datahub_jobrunr_v1;
 

@@ -87,7 +87,7 @@ Verwende es nur für entbehrliche Demodaten.
 
 ## INTERLIS, PostgreSQL und Cayenne
 
-1. Das Konfigurations- oder Lieferungsmodell in `dev/SO_AGI_Datahub_20240403.ili` ändern.
+1. Das Konfigurations- oder Lieferungsmodell in `dev/SO_AGI_Datahub_20261119.ili` ändern.
 2. Mit `./gradlew generateSchema` die ili2pg-DDL unter `build/schema/` erzeugen.
 3. Die DDL auf eine lokale Datenbank anwenden. `./gradlew devUp` erledigt dies mit einem neuen
    Compose-Volume und richtet die JobRunr-Tabellen ein.

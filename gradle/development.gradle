@@ -7,12 +7,14 @@ dependencies {
     ili2pg 'org.postgresql:postgresql'
 }
 
+def datahubModelVersion = '20261119'
+
 ['config', 'log'].each { model ->
     tasks.register("generate${model.capitalize()}Sql", JavaExec) {
         group = 'development'
         classpath = configurations.ili2pg
         mainClass = 'ch.ehi.ili2pg.PgMain'
-        inputs.file('dev/SO_AGI_Datahub_20240403.ili')
+        inputs.file("dev/SO_AGI_Datahub_${datahubModelVersion}.ili")
         def ddl = layout.buildDirectory.file("schema/${model}.sql").get().asFile
         outputs.file(ddl)
         if (model == 'config') {
@@ -22,7 +24,7 @@ dependencies {
         }
         doFirst { ddl.parentFile.mkdirs() }
         args '--createscript', ddl.absolutePath, '--modeldir', 'dev',
-                '--models', "SO_AGI_Datahub_${model.capitalize()}_20240403",
+                '--models', "SO_AGI_Datahub_${model.capitalize()}_${datahubModelVersion}",
                 '--dbschema', "agi_datahub_${model}_v1", '--nameByTopic', '--createFk',
                 '--createFkIdx', '--createUnique', '--createImportTabs', '--createMetaInfo'
     }
