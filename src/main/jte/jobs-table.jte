@@ -9,12 +9,14 @@
     <div class="jobs-toolbar">
       <a id="jobs-reset" href="${context}/jobs" hx-get="${context}/jobs/table" hx-push-url="true">Filter löschen</a>
       <label for="jobs-sort">Sortierung</label>
-      <select id="jobs-sort" name="sort">
-        <option value="date-desc" selected="${"date-desc".equals(search.sort())}">Neueste zuerst</option>
-        <option value="date-asc" selected="${"date-asc".equals(search.sort())}">Älteste zuerst</option>
-        <option value="theme" selected="${"theme".equals(search.sort())}">Thema A–Z</option>
-        <option value="operat" selected="${"operat".equals(search.sort())}">Operat A–Z</option>
-      </select>
+      <span class="jobs-select">
+        <select id="jobs-sort" name="sort">
+          <option value="date-desc" selected="${"date-desc".equals(search.sort())}">Neueste zuerst</option>
+          <option value="date-asc" selected="${"date-asc".equals(search.sort())}">Älteste zuerst</option>
+          <option value="theme" selected="${"theme".equals(search.sort())}">Thema A–Z</option>
+          <option value="operat" selected="${"operat".equals(search.sort())}">Operat A–Z</option>
+        </select>
+      </span>
       <noscript><button type="submit">Filtern</button></noscript>
     </div>
     <div class="jobs-table-scroll" role="region" aria-label="Lieferungen" tabindex="0">

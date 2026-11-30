@@ -35,14 +35,7 @@ body {
   color: var(--dw-text);
   font: 400 1rem/1.5 "Source Sans 3", system-ui, sans-serif;
 }
-.jobs-page { max-width: 92rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem) 3rem; }
-.jobs-header {
-  padding: 1rem 0;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid var(--dw-border-subtle);
-  font-size: 1.125rem;
-  font-weight: 600;
-}
+.jobs-page { max-width: 92rem; margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 2rem) 3rem; }
 h1 { margin: 0 0 .5rem; font-size: 2rem; font-weight: 600; line-height: 1.2; }
 .jobs-period { margin: 0 0 1rem; color: var(--dw-text-secondary); }
 a, a:visited { color: var(--dw-link); text-underline-offset: .2em; }
@@ -68,7 +61,25 @@ select, .jobs-toolbar button {
   font: inherit;
 }
 select:hover, .jobs-toolbar button:hover { border-color: var(--dw-text-secondary); }
-.jobs-filters select { display: block; width: 100%; }
+.jobs-select { position: relative; display: block; }
+.jobs-select select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  padding-inline-end: 1.5rem;
+}
+.jobs-select::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline-end: .625rem;
+  width: .4rem;
+  height: .4rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
 .jobs-table-scroll { overflow-x: auto; }
 .jobs-list { width: 100%; min-width: 74rem; table-layout: fixed; border-collapse: collapse; }
 .jobs-col-organisation { width: 13%; }

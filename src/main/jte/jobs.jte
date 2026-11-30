@@ -16,7 +16,6 @@
 </head>
 <body>
   <main class="jobs-page">
-    <header class="jobs-header">Datahub</header>
     <h1>Lieferungen</h1>
     <p class="jobs-period">Letzte 14 Tage</p>
     <div id="jobs-view" hx-target="#jobs-table" hx-swap="outerHTML focus-scroll:true" hx-sync="this:replace">
