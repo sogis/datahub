@@ -18,8 +18,9 @@ curl -i -H 'X-API-KEY: dbe60a63-2bdd-492a-a81d-338e7fdc6abb.1c7bef05-c947-4080-9
   http://localhost:8080/api/deliveries
 ```
 
-Die Lieferungs-ID steht in `Operation-Location`. Das Ergebnis erscheint unter
-[Jobs](http://localhost:8080/jobs) und die optionale Ergebnis-Mail in [Mailpit](http://localhost:8025).
+Die API antwortet mit HTTP `202`. Die Lieferungs-ID steht in `Operation-Location`. Die
+[öffentliche Jobübersicht](http://localhost:8080/jobs) zeigt das Ergebnis ohne Anmeldung.
+Die optionale Ergebnis-Mail erscheint in [Mailpit](http://localhost:8025).
 `dev/invalid.xtf` enthält einen fachlichen Fehler. `dev/other-model.xtf` gehört zu einem fremden
 Modell. Beide Lieferungen erzeugen ein Prüfprotokoll.
 
@@ -60,14 +61,29 @@ Nach erfolgreicher Anmeldung kannst du den neuen Schlüssel im Passwortmanager s
 temporäre Datei löschen und die App künftig ohne `ADMIN_KEY_FILE` starten. Datahub speichert
 die Schlüssel-ID und einen Hash des Secrets in der lokalen Datenbank.
 
-### Lokale Dienste stoppen oder zurücksetzen
+### Ein frisches Compose-Projekt starten
 
-`./gradlew devDown` stoppt die lokalen Dienste. Die Datenbank-Initialisierung läuft beim ersten
-Start eines neuen Compose-Volumes. Wenn ein älteres Volume nur entbehrliche Demodaten enthält,
-kannst du es mit `./gradlew devReset` löschen und `devSeed` erneut ausführen.
-`devSeed` migriert bestehende Volumes nicht.
-`cdbimport` erst gegen das aktuelle Schema ausführen, da es die Mappings aus dem physischen
-Stand der verbundenen Datenbank aktualisiert.
+Das Standardprojekt heisst `datahub-dev`. Mit `COMPOSE_PROJECT_NAME` wählst du ein anderes
+Projekt mit eigenen Containern, einem eigenen Netzwerk und einem eigenen PostgreSQL-Volume.
+Beim ersten Start unter einem neuen Namen legt `devSeed` das aktuelle Schema und die
+Demodaten an. Bei einem bereits benutzten Namen verwendet Compose das vorhandene Volume.
+`devSeed` migriert ein bestehendes Schema nicht.
+
+Für den Wechsel vom Standardprojekt stoppe zuerst `bootRun` mit `Ctrl+C`. Beide Projekte
+verwenden dieselben Host-Ports für PostgreSQL und Mailpit. Stoppe deshalb das bisherige
+Projekt, bevor du das neue startest. Mit den beiden Anwendungsoptionen im Beispiel liegen
+auch Uploads, Prüfprotokolle und veröffentlichte Dateien getrennt:
+
+```sh
+COMPOSE_PROJECT_NAME=datahub-dev ./gradlew devDown
+export COMPOSE_PROJECT_NAME=datahub-dev-fresh
+./gradlew devSeed && ./gradlew bootRun --args='--spring.profiles.active=dev --app.workDirectory=./build/dev-fresh/work --app.targetDirectory=./build/dev-fresh/target'
+```
+
+Nach dem Stoppen von `bootRun` beendet `./gradlew devDown` im selben Terminal das neue
+Projekt. Beide Volumes bleiben erhalten. `unset COMPOSE_PROJECT_NAME` wählt danach wieder
+das Standardprojekt. `./gradlew devReset` löscht das Volume des ausgewählten Projekts.
+Verwende es nur für entbehrliche Demodaten.
 
 ## INTERLIS, PostgreSQL und Cayenne
 
@@ -75,9 +91,10 @@ Stand der verbundenen Datenbank aktualisiert.
 2. Mit `./gradlew generateSchema` die ili2pg-DDL unter `build/schema/` erzeugen.
 3. Die DDL auf eine lokale Datenbank anwenden. `./gradlew devUp` erledigt dies mit einem neuen
    Compose-Volume und richtet die JobRunr-Tabellen ein.
-4. `./gradlew cdbimport cgen` ausführen. `cdbimport` liest standardmässig die lokale
-   Compose-Datenbank. `-PcayenneJdbcUrl=jdbc:postgresql://127.0.0.1:PORT/edit` wählt eine andere
-   lokale Datenbank mit denselben Schemanamen. Für eine unveränderte Generierung
+4. `./gradlew cdbimport cgen` gegen das aktuelle Schema ausführen. `cdbimport` liest
+   standardmässig die lokale Compose-Datenbank.
+   `-PcayenneJdbcUrl=jdbc:postgresql://127.0.0.1:PORT/edit` wählt eine andere lokale Datenbank mit
+   denselben Schemanamen. Für eine unveränderte Generierung
    `git diff --exit-code -- src/main/resources/cayenne src/main/java/ch/so/agi/datahub/cayenne`
    ausführen. Geänderte Mappings und generierten Java-Code gemeinsam einchecken.
 
