@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi9/openjdk-25-runtime:1.24@sha256:7f2eaba33484d04e5331135e8d3e621c5a4740b6b03bc99d25e4d4dc043f6b8c
+FROM registry.access.redhat.com/ubi9/openjdk-25-runtime:1.24
 
 USER 0
 WORKDIR /work

@@ -44,9 +44,11 @@ Gruppenrechten versehen. Die Zielablage muss atomare Umbenennungen erlauben
 und unterschiedliche Schreibweisen und Unicode-Normalformen getrennt speichern. Das Thema
 bestimmt das Verzeichnis, das Operat den Dateinamen. In diesen Namen keine Schrägstriche,
 Backslashes, Prozentzeichen, Semikolons oder Steuerzeichen verwenden.
-Das Dockerfile erbt direkt vom gepinnten UBI9-OpenJDK-25-Runtime-Image. Das Basisimage kann Port 8443 als OCI-Metadatum deklarieren; der Datahub-Dienst veröffentlicht nur Port 8080. Das gepinnte Image enthält auf amd64 und arm64 das RPM `25.0.5.0.8-1.0.el9`. Red Hat nennt
-`25.0.5.1.2-1.1.el9` als korrigierten Stand. Deshalb bleibt die JVM-Minderung
-`-XX:-UseBASE64Intrinsics` aktiv. [Red Hat Security Advisory RHSA-2026:100571](https://access.redhat.com/errata/RHSA-2026:100571)
+Das Dockerfile verwendet den Tag `1.24` des UBI9-OpenJDK-25-Runtime-Images. Ein neuer Build
+kann eine aktualisierte Ausgabe dieses Tags übernehmen. Das Basisimage kann Port 8443 als
+OCI-Metadatum deklarieren. Der Datahub-Dienst veröffentlicht Port 8080. Die JVM-Minderung
+`-XX:-UseBASE64Intrinsics` ist im Startbefehl aktiv.
+[Red Hat Security Advisory RHSA-2026:100571](https://access.redhat.com/errata/RHSA-2026:100571)
 
 | Einstellung | Verwendung |
 | --- | --- |
