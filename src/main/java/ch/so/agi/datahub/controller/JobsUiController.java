@@ -57,6 +57,7 @@ public class JobsUiController {
     var model = new ModelAndView(template);
     model.addObject("result", result);
     model.addObject("search", search);
+    model.addObject("filters", jobs.filterOptions());
     model.addObject("context", context);
     model.addObject("previous", context + link(params, Math.max(0, search.page() - 1)));
     model.addObject("next", context + link(params, search.page() + 1));

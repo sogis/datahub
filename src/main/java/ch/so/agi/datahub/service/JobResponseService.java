@@ -23,15 +23,36 @@ public class JobResponseService {
     return search(JobSearch.all(), properties.getJobResponseListLimit()).rows();
   }
 
+  public FilterOptions filterOptions() {
+    var since = recentSince();
+    return new FilterOptions(
+        distinctNames("organisation", since),
+        distinctNames("theme", since),
+        distinctNames("operat", since));
+  }
+
+  private List<String> distinctNames(String column, LocalDateTime since) {
+    return jdbc.queryForList(
+        "SELECT DISTINCT " + column + " FROM " + properties.logSchema() + ".deliveries_delivery"
+            + " WHERE deliverydate>=? AND btrim(" + column + ")<>'' ORDER BY " + column,
+        String.class, since);
+  }
+
+  private LocalDateTime recentSince() {
+    return LocalDateTime.now(clock).minusDays(14);
+  }
+
+  public record FilterOptions(List<String> organisations, List<String> themes, List<String> operats) {}
+
   public JobPage search(JobSearch search, int size) {
     List<Object> params = new ArrayList<>();
     StringBuilder where = new StringBuilder("d.deliverydate>=?");
-    params.add(LocalDateTime.now(clock).minusDays(14));
-    add(where, params, "d.organisation", search.organisation(), false);
-    add(where, params, "d.theme", search.theme(), true);
-    add(where, params, "d.operat", search.operat(), true);
-    add(where, params, "d.execution_status", search.status(), false);
-    add(where, params, "d.validation_status", search.validationStatus(), false);
+    params.add(recentSince());
+    add(where, params, "d.organisation", search.organisation());
+    add(where, params, "d.theme", search.theme());
+    add(where, params, "d.operat", search.operat());
+    add(where, params, "d.execution_status", search.status());
+    add(where, params, "d.validation_status", search.validationStatus());
     int count =
         jdbc
             .queryForObject(
@@ -98,12 +119,10 @@ public class JobResponseService {
         """.formatted(properties.logSchema(), properties.jobSchema());
   }
 
-  private static void add(
-      StringBuilder where, List<Object> args, String column, String value, boolean prefix) {
+  private static void add(StringBuilder where, List<Object> args, String column, String value) {
     if (value == null || value.isBlank()) return;
-    where.append(" AND ").append(column).append(prefix ? " ILIKE ? ESCAPE '\\'" : "=?");
-    args.add(
-        prefix ? value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%" : value);
+    where.append(" AND ").append(column).append("=?");
+    args.add(value);
   }
 
   private JobResponse response(Map<String, Object> row) {

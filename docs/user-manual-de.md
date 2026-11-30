@@ -21,8 +21,11 @@ für Thema und Operat. API-Keys ausschliesslich im Header übermitteln. Leere Da
 
 ## Status, Protokoll und Ablage
 
-`/jobs` und `GET /api/jobs` zeigen die Lieferungen der letzten 14 Tage. Die GUI bietet Filter
-für Organisation, Thema und Operat.
+`/jobs` und `GET /api/jobs` zeigen die Lieferungen der letzten 14 Tage. In der Tabelle stehen die
+Filter direkt unter den Spaltentiteln. Organisation, Thema und Operat stammen aus den Lieferungen
+dieses Zeitraums. Jede Auswahl aktualisiert die Liste sofort. Die Filter vergleichen immer den
+vollständigen Wert. In gespeicherten Links mit Teilbegriffen müssen diese durch vollständige Werte
+ersetzt werden. Die URL enthält die aktuelle Auswahl und kann als Lesezeichen gespeichert werden.
 `GET /api/jobs/{id}` liefert den Status, `GET /api/logs/{id}` das Prüfprotokoll, solange es verfügbar
 ist. Eine unbekannte Lieferung ergibt bei der Status-API `204`. Die Protokoll-API antwortet bei
 unbekannter Lieferung oder fehlendem Protokoll mit `404` und nach Ablauf der Aufbewahrung mit

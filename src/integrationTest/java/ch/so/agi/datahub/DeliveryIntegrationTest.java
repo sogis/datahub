@@ -174,7 +174,7 @@ class DeliveryIntegrationTest extends PostgresSupport {
     assertThat(Files.readString(TARGET)).isEqualTo(valid());
     assertThat(request("/jobs", "GET", null).body()).contains("Übernahme", "DELIVERED");
     assertThat(request("/api/jobs", "GET", null).statusCode()).isEqualTo(200);
-    var filtered = request("/jobs/table?organisation=Supplier&theme=De&operat=samp"
+    var filtered = request("/jobs/table?organisation=Supplier&theme=Demo&operat=sample"
         + "&status=SUCCEEDED&validationStatus=DONE&sort=operat", "GET", null);
     assertThat(filtered.body()).contains(valid, "DELIVERED").doesNotContain(dtd, "INVALID");
     for (String path : List.of("/web/jobs.xhtml", "/web/index.xhtml")) {
@@ -210,6 +210,49 @@ class DeliveryIntegrationTest extends PostgresSupport {
     }
     assertThat(Files.exists(files.input(UUID.fromString(valid)))).isFalse();
     assertThat(Files.readString(TARGET)).isEqualTo(valid());
+  }
+
+  @Test
+  void publicJobFiltersUseDistinctRecentHistoryAndExactMatchesAcrossPages() throws Exception {
+    jdbc.update("""
+        INSERT INTO test_log.deliveries_delivery
+          (jobid, deliverydate, organisation, theme, operat, processing_status)
+        SELECT md5('jobs-ui-' || n)::uuid::text, now() - n * interval '1 minute',
+          'Supplier', 'Demo', 'sample', 'DELIVERED'
+        FROM generate_series(1, 26) n
+        """);
+    jdbc.update("""
+        INSERT INTO test_log.deliveries_delivery (jobid, deliverydate, organisation, theme, operat)
+        VALUES ('00000000-0000-0000-0000-000000000001', now() - interval '1 day', 'Supplier', 'DemoExtra', 'sample'),
+               ('00000000-0000-0000-0000-000000000002', now() - interval '1 day', 'Supplier', 'Demo', 'sampleExtra'),
+               ('00000000-0000-0000-0000-000000000003', now() - interval '1 day', 'Supplier Two', 'Demo', 'sample'),
+               ('00000000-0000-0000-0000-000000000004', now() - interval '15 days', 'Old Org', 'Old Theme', 'oldOperat')
+        """);
+
+    var initial = request("/jobs", "GET", null);
+    assertThat(initial.statusCode()).isEqualTo(200);
+    assertThat(initial.body())
+        .containsOnlyOnce("<option value=\"Supplier\">Supplier</option>")
+        .containsOnlyOnce("<option value=\"Demo\">Demo</option>")
+        .containsOnlyOnce("<option value=\"sample\">sample</option>")
+        .contains("<option value=\"Supplier Two\">", "<option value=\"DemoExtra\">",
+            "<option value=\"sampleExtra\">", "29 Lieferungen")
+        .doesNotContain("Old Org", "Old Theme", "oldOperat", "<td>Supplier Two</td>");
+
+    String query = "organisation=Supplier&theme=Demo&operat=sample&sort=date-asc&page=1";
+    var filtered = request("/jobs/table?" + query, "GET", null);
+    assertThat(filtered.statusCode()).isEqualTo(200);
+    assertThat(filtered.headers().firstValue("HX-Push-Url")).contains("/jobs?" + query);
+    assertThat(filtered.body())
+        .contains("<option value=\"Supplier\" selected", "<option value=\"Demo\" selected",
+            "<option value=\"sample\" selected", "<option value=\"date-asc\" selected",
+            "26 Lieferungen", "Zurück", "theme=Demo")
+        .containsOnlyOnce("<td>Supplier</td>")
+        .doesNotContain("<html", "<td>DemoExtra</td>", "<td>sampleExtra</td>", "Weiter");
+
+    var empty = request("/jobs?theme=Old%20Theme", "GET", null);
+    assertThat(empty.statusCode()).isEqualTo(200);
+    assertThat(empty.body()).contains("<option value=\"Old Theme\" selected", "Keine Lieferungen gefunden.");
   }
 
   @Test
