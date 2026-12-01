@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TRANSFER xmlns="http://www.interlis.ch/INTERLIS2.3">
+  <HEADERSECTION SENDER="DATAHUB-DEV" VERSION="2.3">
+    <MODELS>
+      <MODEL NAME="DatasetIdx16" VERSION="2022-10-10" URI="mailto:ceis@eisenhutinformatik.ch"/>
+    </MODELS>
+  </HEADERSECTION>
+  <DATASECTION>
+    <DatasetIdx16.DataIndex BID="b1">
+      <DatasetIdx16.DataIndex.DatasetMetadata TID="d1">
+        <id>datahub-demo-baskets</id>
+        <version>1</version>
+        <owner>https://example.test</owner>
+        <files>
+          <DatasetIdx16.DataFile>
+            <fileFormat>text/plain</fileFormat>
+            <file>
+              <DatasetIdx16.File>
+                <path>demo-baskets.ini</path>
+              </DatasetIdx16.File>
+            </file>
+          </DatasetIdx16.DataFile>
+        </files>
+      </DatasetIdx16.DataIndex.DatasetMetadata>
+    </DatasetIdx16.DataIndex>
+  </DATASECTION>
+</TRANSFER>

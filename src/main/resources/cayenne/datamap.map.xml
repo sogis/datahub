@@ -29,7 +29,6 @@
 		<dbAttribute name="adescription" type="VARCHAR" length="1024"/>
 		<dbAttribute name="aname" type="VARCHAR" mandatory="true" length="512"/>
 		<dbAttribute name="config" type="VARCHAR" length="512"/>
-		<dbAttribute name="expected_models" type="VARCHAR" length="2048"/>
 		<dbAttribute name="metaconfig" type="VARCHAR" length="512"/>
 		<dbAttribute name="t_id" type="BIGINT" primaryKey="true" generated="true" mandatory="true" length="19"/>
 	</dbEntity>
@@ -37,7 +36,6 @@
 		<dbAttribute name="artifacts_expired" type="BIT" length="1"/>
 		<dbAttribute name="deliverydate" type="TIMESTAMP" mandatory="true" length="29"/>
 		<dbAttribute name="email" type="VARCHAR" length="512"/>
-		<dbAttribute name="expected_models" type="VARCHAR" length="2048"/>
 		<dbAttribute name="finished_at" type="TIMESTAMP" length="29"/>
 		<dbAttribute name="isdelivered" type="BIT" length="1"/>
 		<dbAttribute name="isvalid" type="BIT" length="1"/>
@@ -75,14 +73,12 @@
 		<objAttribute name="adescription" type="java.lang.String" dbAttributePath="adescription"/>
 		<objAttribute name="aname" type="java.lang.String" dbAttributePath="aname"/>
 		<objAttribute name="config" type="java.lang.String" dbAttributePath="config"/>
-		<objAttribute name="expectedModels" type="java.lang.String" dbAttributePath="expected_models"/>
 		<objAttribute name="metaconfig" type="java.lang.String" dbAttributePath="metaconfig"/>
 	</objEntity>
 	<objEntity name="DeliveriesDelivery" className="ch.so.agi.datahub.cayenne.DeliveriesDelivery" dbEntityName="deliveries_delivery">
 		<objAttribute name="artifactsExpired" type="java.lang.Boolean" dbAttributePath="artifacts_expired"/>
 		<objAttribute name="deliverydate" type="java.time.LocalDateTime" dbAttributePath="deliverydate"/>
 		<objAttribute name="email" type="java.lang.String" dbAttributePath="email"/>
-		<objAttribute name="expectedModels" type="java.lang.String" dbAttributePath="expected_models"/>
 		<objAttribute name="finishedAt" type="java.time.LocalDateTime" dbAttributePath="finished_at"/>
 		<objAttribute name="isdelivered" type="java.lang.Boolean" dbAttributePath="isdelivered"/>
 		<objAttribute name="isvalid" type="java.lang.Boolean" dbAttributePath="isvalid"/>

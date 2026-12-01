@@ -86,8 +86,8 @@ class ProductionContainerTest extends PostgresSupport {
             Long.class);
     long theme =
         jdbc.queryForObject(
-            "INSERT INTO container_config.core_theme(aname,expected_models)"
-                + " VALUES('Demo','DatahubDemo') RETURNING t_id",
+            "INSERT INTO container_config.core_theme(aname,metaconfig)"
+                + " VALUES('Demo','datahub-demo-baskets') RETURNING t_id",
             Long.class);
     jdbc.update(
         "INSERT INTO container_config.core_operat(aname,organisation_r,theme_r)"

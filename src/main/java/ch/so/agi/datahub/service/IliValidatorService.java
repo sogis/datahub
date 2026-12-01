@@ -4,7 +4,8 @@ import ch.ehi.basics.settings.Settings;
 import ch.so.agi.datahub.config.AppProperties;
 import java.io.IOException;
 import java.nio.file.*;
-import java.util.*;
+import java.util.Set;
+import java.util.TreeSet;
 import javax.xml.stream.XMLStreamException;
 import org.interlis2.validator.Validator;
 import org.springframework.stereotype.Service;
@@ -24,8 +25,7 @@ public class IliValidatorService {
   Result validate(Path input, Path log, DeliveryRepository.Delivery delivery) throws IOException {
     Path temporaryLog = Files.createTempFile(input.getParent(), "validation-", ".log");
     try {
-      var result = validate(input, temporaryLog, delivery.expectedModels(), delivery.config(),
-          delivery.metaConfig());
+      var result = validate(input, temporaryLog, delivery.config(), delivery.metaConfig());
       try (var source = Files.newInputStream(temporaryLog)) {
         DeliveryFiles.atomicCopy(source, log);
       }
@@ -37,7 +37,7 @@ public class IliValidatorService {
     }
   }
 
-  private Result validate(Path input, Path log, String expectedModels, String config, String meta)
+  private Result validate(Path input, Path log, String config, String meta)
       throws IOException {
     Transfer transfer;
     try {
@@ -46,9 +46,8 @@ public class IliValidatorService {
       Files.writeString(log, "Invalid INTERLIS XML transfer.");
       return new Result(false, new Transfer(Set.of(), null));
     }
-    var allowed = Arrays.stream(expectedModels.split(";")).map(String::strip).toList();
-    if (transfer.models().isEmpty() || !allowed.containsAll(transfer.models())) {
-      Files.writeString(log, "Transfer models are not permitted for the authorized theme.");
+    if (transfer.models().isEmpty()) {
+      Files.writeString(log, "INTERLIS XML transfer contains no baskets.");
       return new Result(false, transfer);
     }
 

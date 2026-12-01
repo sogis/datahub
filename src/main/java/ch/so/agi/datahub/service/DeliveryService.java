@@ -75,7 +75,6 @@ public class DeliveryService {
     delivery.setEmail(target.email());
     delivery.setValidatorConfig(target.config());
     delivery.setValidatorMetaConfig(target.metaConfig());
-    delivery.setExpectedModels(target.expectedModels());
     delivery.setProcessingStatus("PENDING");
     context.commitChanges();
 

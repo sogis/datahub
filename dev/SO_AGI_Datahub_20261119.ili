@@ -67,8 +67,6 @@ VERSION "2026-11-19"  =
       /** Name / ID der Meta-Config-Datei, die für die Validierung verwendet wird.
        */
       metaConfig : TEXT*512;
-      /** Semicolon-separated names of permitted transfer models. */
-      expected_models : TEXT*2048;
       description : TEXT*1024;
       /** ID des Themas ist eindeutig.
        */
@@ -124,7 +122,6 @@ VERSION "2026-11-19"  =
       email : TEXT*512;
       validator_config : TEXT*512;
       validator_meta_config : TEXT*512;
-      expected_models : TEXT*2048;
       processing_status : TEXT*20;
       result_models : MTEXT;
       transfer_version : TEXT*10;

@@ -16,8 +16,8 @@ Status dieser Lieferung. Fehlende, ungültige, abgelaufene oder widerrufene API-
 Lieferberechtigungen `403`. Doppelte Multipart-Felder und widersprüchliche Themen- oder
 Operat-Angaben ergeben `400`. Für neue Clients sind Multipart-Felder die einzige benötigte Quelle
 für Thema und Operat. API-Keys ausschliesslich im Header übermitteln. Leere Dateien ergeben
-`400`, zu grosse Uploads `413` und eine pausierte Annahme oder fehlerhafte Ziel- oder Modellkonfiguration
-`503`.
+`400`, zu grosse Uploads `413`. Eine pausierte Annahme oder ein ungültig konfiguriertes Lieferziel
+ergibt `503`. Verstösse gegen Basket-Regeln erscheinen im Prüfprotokoll.
 
 ## Status, Protokoll und Ablage
 

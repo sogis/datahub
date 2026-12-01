@@ -28,14 +28,12 @@ public abstract class _CoreTheme extends PersistentObject {
     public static final StringProperty<String> ADESCRIPTION = PropertyFactory.createString("adescription", String.class);
     public static final StringProperty<String> ANAME = PropertyFactory.createString("aname", String.class);
     public static final StringProperty<String> CONFIG = PropertyFactory.createString("config", String.class);
-    public static final StringProperty<String> EXPECTED_MODELS = PropertyFactory.createString("expectedModels", String.class);
     public static final StringProperty<String> METACONFIG = PropertyFactory.createString("metaconfig", String.class);
     public static final ListProperty<CoreOperat> OPERATS = PropertyFactory.createList("operats", CoreOperat.class);
 
     protected String adescription;
     protected String aname;
     protected String config;
-    protected String expectedModels;
     protected String metaconfig;
 
     protected Object operats;
@@ -68,16 +66,6 @@ public abstract class _CoreTheme extends PersistentObject {
     public String getConfig() {
         beforePropertyRead("config");
         return this.config;
-    }
-
-    public void setExpectedModels(String expectedModels) {
-        beforePropertyWrite("expectedModels", this.expectedModels, expectedModels);
-        this.expectedModels = expectedModels;
-    }
-
-    public String getExpectedModels() {
-        beforePropertyRead("expectedModels");
-        return this.expectedModels;
     }
 
     public void setMetaconfig(String metaconfig) {
@@ -116,8 +104,6 @@ public abstract class _CoreTheme extends PersistentObject {
                 return this.aname;
             case "config":
                 return this.config;
-            case "expectedModels":
-                return this.expectedModels;
             case "metaconfig":
                 return this.metaconfig;
             case "operats":
@@ -142,9 +128,6 @@ public abstract class _CoreTheme extends PersistentObject {
                 break;
             case "config":
                 this.config = (String)val;
-                break;
-            case "expectedModels":
-                this.expectedModels = (String)val;
                 break;
             case "metaconfig":
                 this.metaconfig = (String)val;

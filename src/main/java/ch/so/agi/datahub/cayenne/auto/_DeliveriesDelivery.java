@@ -28,7 +28,6 @@ public abstract class _DeliveriesDelivery extends PersistentObject {
     public static final BaseProperty<Boolean> ARTIFACTS_EXPIRED = PropertyFactory.createBase("artifactsExpired", Boolean.class);
     public static final DateProperty<LocalDateTime> DELIVERYDATE = PropertyFactory.createDate("deliverydate", LocalDateTime.class);
     public static final StringProperty<String> EMAIL = PropertyFactory.createString("email", String.class);
-    public static final StringProperty<String> EXPECTED_MODELS = PropertyFactory.createString("expectedModels", String.class);
     public static final DateProperty<LocalDateTime> FINISHED_AT = PropertyFactory.createDate("finishedAt", LocalDateTime.class);
     public static final BaseProperty<Boolean> ISDELIVERED = PropertyFactory.createBase("isdelivered", Boolean.class);
     public static final BaseProperty<Boolean> ISVALID = PropertyFactory.createBase("isvalid", Boolean.class);
@@ -48,7 +47,6 @@ public abstract class _DeliveriesDelivery extends PersistentObject {
     protected Boolean artifactsExpired;
     protected LocalDateTime deliverydate;
     protected String email;
-    protected String expectedModels;
     protected LocalDateTime finishedAt;
     protected Boolean isdelivered;
     protected Boolean isvalid;
@@ -94,16 +92,6 @@ public abstract class _DeliveriesDelivery extends PersistentObject {
     public String getEmail() {
         beforePropertyRead("email");
         return this.email;
-    }
-
-    public void setExpectedModels(String expectedModels) {
-        beforePropertyWrite("expectedModels", this.expectedModels, expectedModels);
-        this.expectedModels = expectedModels;
-    }
-
-    public String getExpectedModels() {
-        beforePropertyRead("expectedModels");
-        return this.expectedModels;
     }
 
     public void setFinishedAt(LocalDateTime finishedAt) {
@@ -269,8 +257,6 @@ public abstract class _DeliveriesDelivery extends PersistentObject {
                 return this.deliverydate;
             case "email":
                 return this.email;
-            case "expectedModels":
-                return this.expectedModels;
             case "finishedAt":
                 return this.finishedAt;
             case "isdelivered":
@@ -321,9 +307,6 @@ public abstract class _DeliveriesDelivery extends PersistentObject {
                 break;
             case "email":
                 this.email = (String)val;
-                break;
-            case "expectedModels":
-                this.expectedModels = (String)val;
                 break;
             case "finishedAt":
                 this.finishedAt = (LocalDateTime)val;

@@ -55,7 +55,7 @@ class DeliveryIntegrationTest extends PostgresSupport {
         VALUES (1000,'Supplier','USER','supplier@example.test'),(1001,'Admin','ADMIN','admin@example.test')
         """);
     jdbc.update("""
-        INSERT INTO test_config.core_theme(t_id,aname,expected_models) VALUES (1002,'Demo','DatahubDemo')
+        INSERT INTO test_config.core_theme(t_id,aname,metaconfig) VALUES (1002,'Demo','datahub-demo-baskets')
         """);
     jdbc.update("""
         INSERT INTO test_config.core_operat(aname,theme_r,organisation_r)
@@ -102,8 +102,8 @@ class DeliveryIntegrationTest extends PostgresSupport {
   @Test
   void authorizesTheExactThemeAndOperat() throws Exception {
     jdbc.update("""
-        INSERT INTO test_config.core_theme(t_id,aname,expected_models)
-        VALUES (1003,'Other','DatahubDemo')
+        INSERT INTO test_config.core_theme(t_id,aname)
+        VALUES (1003,'Other')
         """);
     jdbc.update("""
         INSERT INTO test_config.core_operat(aname,theme_r,organisation_r)
@@ -156,20 +156,26 @@ class DeliveryIntegrationTest extends PostgresSupport {
   }
 
   @Test
-  void validatesAndPublishesOnlyAuthorizedModelsWithPublicHistory() throws Exception {
+  void appliesBasketRulesAndPublishesValidDeliveriesWithPublicHistory() throws Exception {
     String valid = submit(valid());
     deliveries.process(valid);
-    for (String fixture : List.of("invalid.xtf", "other-model.xtf")) {
-      String id = submit(Files.readString(Path.of("dev", fixture)));
-      deliveries.process(id);
-      assertThat(status(id)).isEqualTo("INVALID");
-      assertThat(request("/api/logs/" + id, "GET", null).statusCode()).isEqualTo(200);
-    }
+    String invalid = submit(Files.readString(Path.of("dev/invalid.xtf")));
+    deliveries.process(invalid);
+    assertThat(status(invalid)).isEqualTo("INVALID");
+    assertThat(request("/api/logs/" + invalid, "GET", null).statusCode()).isEqualTo(200);
+
+    String banned = submit(Files.readString(Path.of("dev/other-model.xtf")));
+    deliveries.process(banned);
+    assertThat(status(banned)).isEqualTo("INVALID");
+    var bannedLog = request("/api/logs/" + banned, "GET", null);
+    assertThat(bannedLog.statusCode()).isEqualTo(200);
+    assertThat(bannedLog.body()).contains("basket OtherDemo.Delivery is banned from transfer");
     String withDoctype = valid().replace("<TRANSFER ", "<!DOCTYPE TRANSFER><TRANSFER ");
     assertThat(withDoctype).isNotEqualTo(valid());
     String dtd = submit(withDoctype);
     deliveries.process(dtd);
     assertThat(status(dtd)).isEqualTo("INVALID");
+    assertThat(request("/api/logs/" + dtd, "GET", null).body()).contains("Invalid INTERLIS XML transfer.");
     assertThat(status(valid)).isEqualTo("DELIVERED");
     assertThat(Files.readString(TARGET)).isEqualTo(valid());
     assertThat(request("/jobs", "GET", null).body()).contains("Übernahme", "DELIVERED");
@@ -210,6 +216,19 @@ class DeliveryIntegrationTest extends PostgresSupport {
     }
     assertThat(Files.exists(files.input(UUID.fromString(valid)))).isFalse();
     assertThat(Files.readString(TARGET)).isEqualTo(valid());
+  }
+
+  @Test
+  void acceptsValidTransfersWithoutBasketRules() throws Exception {
+    jdbc.update("UPDATE test_config.core_theme SET metaconfig=NULL WHERE aname='Demo'");
+    String transfer = Files.readString(Path.of("dev/other-model.xtf"));
+
+    String id = submit(transfer);
+    deliveries.process(id);
+
+    assertThat(status(id)).isEqualTo("DELIVERED");
+    assertThat(Files.readString(TARGET)).isEqualTo(transfer);
+    assertThat(request("/ilidata.xml", "GET", null).body()).contains("sample.Demo", "OtherDemo", "version=2.3");
   }
 
   @Test

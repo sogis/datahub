@@ -45,8 +45,8 @@ public class DeliveryRepository {
         + " FOR UPDATE", (rs, index) -> new Delivery(
             rs.getLong("t_id"), id, rs.getString("processing_status"),
             rs.getString("theme"), rs.getString("operat"), rs.getString("email"),
-            rs.getString("validator_config"), rs.getString("validator_meta_config"),
-            rs.getString("expected_models")), id).stream().findFirst().orElse(null);
+            rs.getString("validator_config"), rs.getString("validator_meta_config")),
+        id).stream().findFirst().orElse(null);
   }
 
   void lockTarget(Delivery delivery) {
@@ -82,7 +82,7 @@ public class DeliveryRepository {
   }
 
   record Delivery(long sequence, String id, String status, String theme, String operat,
-      String email, String config, String metaConfig, String expectedModels) {
+      String email, String config, String metaConfig) {
     boolean needsValidation() { return "PENDING".equals(status) || "FAILED".equals(status); }
     boolean needsPublication() {
       return "PUBLISHING".equals(status) || "PUBLICATION_FAILED".equals(status);

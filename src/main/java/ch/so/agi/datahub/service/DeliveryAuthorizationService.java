@@ -27,7 +27,7 @@ public class DeliveryAuthorizationService {
     String s = p.configSchema();
     var rows =
         jdbc.query(
-            "SELECT t.aname,d.aname,o.aname,o.email,t.config,t.metaconfig,t.expected_models"
+            "SELECT t.aname,d.aname,o.aname,o.email,t.config,t.metaconfig"
                 + " FROM "
                 + s
                 + ".core_operat d JOIN "
@@ -43,20 +43,15 @@ public class DeliveryAuthorizationService {
                     r.getString(3),
                     r.getString(4),
                     r.getString(5),
-                    r.getString(6),
-                    r.getString(7)),
+                    r.getString(6)),
             admin
                 ? new Object[] {theme, operat}
                 : new Object[] {theme, operat, actor.organisationId()});
     if (rows.size() != 1)
       throw new ResponseStatusException(HttpStatus.FORBIDDEN, "User is not authorized");
-    var target = rows.getFirst();
-    if (target.expectedModels() == null || target.expectedModels().isBlank())
-      throw new ResponseStatusException(
-          HttpStatus.SERVICE_UNAVAILABLE, "Theme requires expected transfer models.");
-    return target;
+    return rows.getFirst();
   }
 
   record AuthorizedDataset(String theme, String operat, String organisation, String email,
-      String config, String metaConfig, String expectedModels) {}
+      String config, String metaConfig) {}
 }

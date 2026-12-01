@@ -68,7 +68,13 @@ dependencies {
     implementation 'gg.jte:jte-spring-boot-starter-4:3.2.4'
     implementation 'org.jobrunr:jobrunr-spring-boot-4-starter:8.8.2'
 
-    implementation 'ch.interlis:ilivalidator:1.14.3'
+    implementation 'ch.interlis:ilivalidator:1.15.1'
+    // ilivalidator publishes these dependencies with runtime scope. Datahub uses their APIs directly.
+    implementation 'ch.ehi:ehibasics:1.4.1'
+    implementation 'ch.interlis:ili2c-core:5.6.9'
+    implementation 'ch.interlis:ili2c-tool:5.6.9'
+    implementation 'ch.interlis:iox-api:1.0.4'
+    implementation 'ch.interlis:iox-ili:1.24.6'
 
     implementation 'org.apache.cayenne:cayenne:5.0-RC1'
 
@@ -95,6 +101,7 @@ tasks.register('integrationTest', Test) {
     classpath = sourceSets.integrationTest.runtimeClasspath
     shouldRunAfter test
     dependsOn 'generateSchema'
+    inputs.dir('dev/models')
     useJUnitPlatform()
 }
 tasks.named('check') { dependsOn 'integrationTest', 'e2eTest' }
@@ -106,6 +113,7 @@ tasks.register('e2eTest', Test) {
     shouldRunAfter test, integrationTest
     dependsOn 'buildImage', 'generateSchema'
     useJUnitPlatform()
+    inputs.dir('dev/models')
     inputs.file('Dockerfile')
     inputs.file(tasks.bootJar.archiveFile)
     inputs.files('sql/setup_gdi.sql', 'sql/grants.sql',

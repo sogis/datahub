@@ -86,6 +86,30 @@ Existiert bereits eine Admin-Organisation oder eine Organisation unter demselben
 überspringt der Start die Anlage. Nach dem ersten
 erfolgreichen administrativen Zugriff die Bootstrap-Datei aus der Deployment-Konfiguration nehmen.
 
+## Basket-Regeln pro Thema
+
+Datahub übergibt die in `Theme.metaConfig` konfigurierte Datensatz-ID als `ilidata:`-Referenz
+an ilivalidator. Ohne Basket-Regeln gilt die Standardvalidierung des Validators.
+
+Die referenzierte Meta-Konfiguration kann Baskets anhand ihrer qualifizierten Topic-Namen
+steuern. Diese Konfiguration erlaubt `DatahubDemo.Delivery` und sperrt alle übrigen Topics.
+
+```ini
+[ch.ehi.ilivalidator]
+optionalBaskets=DatahubDemo.Delivery
+bannedBaskets=ANY
+```
+
+Muss das Topic in jeder Lieferung vorkommen, setze `mandatoryBaskets=DatahubDemo.Delivery`
+anstelle des Eintrags unter `optionalBaskets`. Mehrere Topic-Namen werden mit einem Semikolon
+getrennt. Die INI-Datei über `ilidata.xml` im Modellrepository registrieren und ihre
+Datensatz-ID in `Theme.metaConfig` hinterlegen.
+
+Für bestehende Themen, deren Transferumfang eingeschränkt bleiben soll, die Basket-Regeln
+vor dem Versionswechsel hinterlegen. Bei der Annahme speichert Datahub die aktuelle
+Meta-Konfiguration zur Lieferung. Vor der Umstellung die Annahme pausieren und bereits
+angenommene Lieferungen mit der bisherigen Version abschliessen.
+
 ## Verarbeitung und Wiederherstellung
 
 Die öffentliche Jobübersicht ist unter `/jobs` erreichbar.
