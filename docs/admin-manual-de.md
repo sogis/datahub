@@ -55,13 +55,17 @@ OCI-Metadatum deklarieren. Der Datahub-Dienst veröffentlicht Port 8080. Die JVM
 | `DBURL`, `DBUSR`, `DBPWD` | Laufzeitverbindung mit PostgreSQL |
 | `CONFIG_DB_SCHEMA`, `LOG_DB_SCHEMA`, `JOBRUNR_DB_SCHEMA` | Schemas, JobRunr-Präfix mit abschliessendem Punkt |
 | `WORK_DIRECTORY`, `TARGET_DIRECTORY` | Arbeits- und Zielablage, im Image `/work` und `/datahub` |
-| `PREFERRED_ILI_REPO`, `PUBLIC_BASE_URL` | INTERLIS-Repository und öffentliche HTTPS-URL |
-| `ACCEPT_DELIVERIES` | Annahme vor Wartungsfenstern pausieren |
+| `PREFERRED_ILI_REPO` | Bevorzugtes INTERLIS-Repository |
+| `PUBLIC_BASE_URL` | Öffentliche Basis-URL. Standard `http://localhost:8080` |
+| `TIME_ZONE` | Zeitzone für die Anwendungsuhr und die Datumsanzeige im Dateibrowser. Standard `Europe/Zurich` |
+| `ACCEPT_DELIVERIES` | Standard `true`. Mit `false` beantwortet Datahub neue Lieferungen mit HTTP `503`. Bereits angenommene Jobs werden weiter verarbeitet |
 | `JOBRUNR_SERVER_ENABLED` | Standard `true`. Auf einem Web-Pod ohne Verarbeitung auf `false` setzen |
-| `CLEANER_ENABLED`, `APP_ARTIFACTRETENTION` | Bereinigung aktivieren und Aufbewahrungsdauer setzen, Standard `true` und 3 Tage |
+| `CLEANER_ENABLED` | Automatische Bereinigung aktivieren. Standard `true` |
+| `APP_ARTIFACTRETENTION` | Aufbewahrungsdauer für Jobartefakte wie die temporäre Prüfeingabe und das Job-Prüfprotokoll. Standard `3d` |
 | `JOBRUNR_WORKER_COUNT` | Standard 1. Bei mehr Workern JDBC-Pool und Validator-Last berücksichtigen |
-| `MAIL_ENABLED`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_FROM` | Optionaler SMTP-Versand für Ergebnisse |
-| `ADMIN_KEY_FILE` | Pfad zu einer einmalig eingehängten Bootstrap-Secret-Datei |
+| `MAIL_ENABLED`, `MAIL_HOST`, `MAIL_PORT` | Optionaler SMTP-Versand für Ergebnisse |
+| `MAIL_FROM` | Absender der Ergebnis-Mail bei `MAIL_ENABLED=true`. Standard `datahub@example.test` |
+| `ADMIN_KEY_FILE` | Dateipfad im Container für den einmaligen [Admin-Bootstrap](#admin-bootstrap-in-openshift) |
 
 Ein separater Worker verwendet `JOBRUNR_SERVER_ENABLED=true` und kann mit
 `SPRING_MAIN_WEB_APPLICATION_TYPE=none` ohne HTTP-Dienst starten. Web und Worker benötigen
@@ -70,21 +74,80 @@ Instanz laufen. Der JobRunr-Tabellenersteller bleibt ein separater Wartungsschri
 OpenShift-Mounts, UID/Gruppenrechte und Netzwerkregeln sind im Zielcluster abzunehmen.
 
 Das Gateway terminiert HTTPS, entfernt vom Client gesetzte Forwarded-Header und setzt die
-eigenen Header. Direkter Zugriff auf Port 8080 gehört ins interne Netz. Die öffentliche
-Basis-URL mit `PUBLIC_BASE_URL` setzen. `/actuator/health`, `/actuator/health/liveness` und
-`/actuator/health/readiness` dienen den HTTP-Probes am Web-Pod. `/ping` prüft nur die
+eigenen Header. Direkter Zugriff auf Port 8080 gehört ins interne Netz. Im Betrieb die
+öffentliche HTTPS-Adresse setzen, etwa `PUBLIC_BASE_URL=https://datahub.example.org`.
+Datahub verwendet sie für `Operation-Location` nach einem Upload sowie für die Links zum
+Prüfprotokoll und in der Ergebnis-Mail.
+
+`/actuator/health`, `/actuator/health/liveness` und `/actuator/health/readiness` dienen den
+HTTP-Probes am Web-Pod. `/ping` prüft nur die
 Erreichbarkeit des HTTP-Servers. Der SMTP-Check läuft bei aktiviertem Mailversand.
 Anwendungslogs gehen auf Standardausgabe. Zugangsdaten
 gehören weder in URLs noch in Gateway- oder Header-Logging. Das optionale JobRunr-Dashboard
 mit `JOBRUNR_DASHBOARD_ENABLED=true`, `JOBRUNR_DASHBOARD_USER` und `JOBRUNR_DASHBOARD_PWD`
 auf einem internen Port (Standard 8000) betreiben.
 
-Der Bootstrap einer leeren Installation findet mit einer Instanz statt. Zwei zufällige UUIDs als `KEY_ID.SECRET` im Secret-Speicher ablegen. Die Datei mit
-restriktiven Leserechten für die Laufzeitidentität an `ADMIN_KEY_FILE` bereitstellen. Mit
-`ADMIN_ACCOUNT_NAME` und `ADMIN_ACCOUNT_MAIL` bei Bedarf die Organisation konfigurieren.
-Existiert bereits eine Admin-Organisation oder eine Organisation unter demselben Namen,
-überspringt der Start die Anlage. Nach dem ersten
-erfolgreichen administrativen Zugriff die Bootstrap-Datei aus der Deployment-Konfiguration nehmen.
+Bei abgeschlossenen Lieferungen gibt `/api/logs/{jobId}` nach Ablauf der Aufbewahrungsdauer
+HTTP `410 Gone` zurück. Das gilt auch bei `CLEANER_ENABLED=false`. Die veröffentlichten
+Dateien samt Prüfprotokoll liegen separat in der Zielablage.
+
+### Admin-Bootstrap in OpenShift
+
+Zuerst die [leere Datenbank einrichten](#neue-datenbank). Für den Bootstrap eine Replik
+vorsehen. Im Beispiel heissen das Deployment und der Container `datahub`. `datahub-prod`
+durch das eigene OpenShift-Projekt ersetzen.
+
+Zwei zufällige UUIDs als eine Zeile im Format `KEY_ID.SECRET` in eine geschützte Datei
+schreiben und daraus ein Secret erstellen. Den vollständigen Schlüssel im Passwortmanager
+sichern.
+
+```sh
+datahub_namespace=datahub-prod
+datahub_admin_key_file=$(mktemp "${TMPDIR:-/tmp}/datahub-admin.XXXXXXXX")
+printf '%s.%s\n' "$(uuidgen)" "$(uuidgen)" > "$datahub_admin_key_file"
+
+oc -n "$datahub_namespace" create secret generic datahub-admin-bootstrap \
+  --from-file=admin-key="$datahub_admin_key_file"
+```
+
+Die folgenden Felder in der bestehenden Deployment-Definition ergänzen. Das Secret
+wird schreibgeschützt eingehängt. `ADMIN_KEY_FILE` zeigt auf die Datei im Container.
+
+```yaml
+spec:
+  replicas: 1
+  template:
+    spec:
+      containers:
+        - name: datahub
+          env:
+            - name: ADMIN_KEY_FILE
+              value: /run/secrets/datahub-admin/admin-key
+          volumeMounts:
+            - name: admin-bootstrap
+              mountPath: /run/secrets/datahub-admin
+              readOnly: true
+      volumes:
+        - name: admin-bootstrap
+          secret:
+            secretName: datahub-admin-bootstrap
+            defaultMode: 0440
+```
+
+Unter der Standard-SCC `restricted-v2` weist OpenShift dem Pod eine `fsGroup` aus dem
+Projekt zu. So kann die Laufzeit-UID das Secret über das Gruppenleserecht lesen. Bei einer
+eigenen SCC die zugewiesene Gruppe und Lesbarkeit im Pod prüfen.
+[OpenShift-Dokumentation zu SCCs](https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/html/authentication_and_authorization/managing-pod-security-policies)
+
+`ADMIN_ACCOUNT_NAME` und `ADMIN_ACCOUNT_MAIL` konfigurieren bei Bedarf die Organisation.
+Standard sind `AGI SO` und `admin@example.test`. Existiert bereits eine Admin-Organisation
+oder eine Organisation unter demselben Namen, überspringt der Start die Anlage.
+
+Das Deployment anwenden und den Rollout abwarten. Danach `/ui/files` über die HTTPS-Route
+öffnen. Die erste UUID ist der Benutzername, die zweite das Passwort. Nach erfolgreicher Anmeldung `ADMIN_KEY_FILE`, den Volume-Mount und
+das Bootstrap-Volume aus dem Deployment entfernen. Nach dem nächsten Rollout die Anmeldung
+erneut prüfen und das Bootstrap-Secret sowie die temporäre lokale Datei löschen. Der Schlüssel
+bleibt über seinen Datenbankeintrag gültig.
 
 ## Basket-Regeln pro Thema
 
